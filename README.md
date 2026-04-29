@@ -53,12 +53,14 @@ src/
 ## Pipeline
 
 1. **Capture** (`app/camera.tsx`) — front-facing photo via `expo-camera`.
-2. **Analyze** (`src/lib/imageAnalysis.ts`) — resize the image to 24×24 PNG,
-   profile the encoded byte stream, derive an `ImageSignals` record
-   (brightness, warmth, saturation, contrast, smile, symmetry, pose, position,
-   tilt). Same photo → same signals; different photos → meaningfully different
-   signals. The function's return shape matches what a real face/vision model
-   would also produce, so a swap-in is a single-file change.
+2. **Analyze** (`src/lib/imageAnalysis.ts`) — resize the image to 32×32 PNG,
+   decode it with `upng-js` (pure JS, runs in Expo Go), and walk the RGBA
+   grid to derive perceptual aggregates: brightness (Rec.709 luminance),
+   warmth (R−B), saturation (max−min/max), contrast (luminance stdev),
+   left/right symmetry, head tilt, and a luminance-weighted face centroid.
+   Smile and pose openness are regional proxies (lower-face contrast and
+   mid-band horizontal extent). Future swap-in for true face landmarks
+   (vision-camera frame processors, ML Kit) only touches this file.
 3. **Map traits** (`src/lib/traitMapping.ts`) — five aura zone colors are
    chosen from a hand-tuned 3×3 warm/energy matrix; continuous descriptors
    (groundedness, expressiveness, etc.) and categorical ones (tempo, density,
