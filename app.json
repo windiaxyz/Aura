@@ -1,0 +1,54 @@
+{
+  "expo": {
+    "name": "AuraLens",
+    "slug": "auralens",
+    "scheme": "auralens",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash.png",
+      "resizeMode": "cover",
+      "backgroundColor": "#0A0A0F"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.auralens.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "AuraLens uses your camera to capture a portrait for energy field analysis.",
+        "NSPhotoLibraryAddUsageDescription": "AuraLens saves your aura readings to your photo library.",
+        "NSPhotoLibraryUsageDescription": "AuraLens saves your aura readings to your photo library."
+      }
+    },
+    "android": {
+      "package": "com.auralens.app",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/adaptive-icon.png",
+        "backgroundColor": "#0A0A0F"
+      },
+      "permissions": ["CAMERA", "WRITE_EXTERNAL_STORAGE", "READ_EXTERNAL_STORAGE"]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "AuraLens needs your camera to capture portraits for analysis."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "AuraLens saves your aura reading to your library.",
+          "savePhotosPermission": "AuraLens saves your aura reading to your library.",
+          "isAccessMediaLocationEnabled": false
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
